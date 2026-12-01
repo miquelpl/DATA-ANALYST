@@ -202,10 +202,6 @@ SELECT COUNT(DISTINCT zip_code)
 FROM trips
 WHERE subscription_type='Subscriber';
 
-
-
-
-
 94107
 94063
 94301
