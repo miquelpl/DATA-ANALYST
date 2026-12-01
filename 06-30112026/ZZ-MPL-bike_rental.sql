@@ -130,9 +130,117 @@ GROUP BY bike_id
 ORDER BY 2 DESC
 LIMIT 8
 
+SELECT bike_id, SUM(duration)/COUNT(1) faktor 
+FROM trips
+GROUP BY bike_id 
+ORDER BY 2 DESC
+
+SELECT *
+FROM trips
+WHERE bike_id=535
+
 
 --------------------------------------------------------------
+
+SELECT date, zip_code, COUNT(1) ocurrences
+FROM weather
+GROUP BY date, zip_code
+HAVING COUNT(1)>1
+ORDER BY 3 DESC
+
+SELECT zip_code, COUNT(1) ocurrences
+FROM weather
+GROUP BY zip_code
+ORDER BY 2 DESC
+LIMIT 10
+
+SELECT date, COUNT(1) ocurrences
+FROM weather
+GROUP BY date
+ORDER BY 2 DESC
+LIMIT 10
+
+SELECT COUNT(DISTINCT date) dates_count
+FROM weather
+
+SELECT COUNT(DISTINCT COALESCE(date, '1900-01-01'))
+FROM weather;
+
+SELECT COUNT(DISTINCT zip_code) zip_code_count
+FROM weather
+
+SELECT DISTINCT zip_code
+FROM weather
+
+SELECT COUNT(DISTINCT zip_code) zip_code_count
+FROM trips
+
+SELECT *
+FROM trips
+WHERE zip_code<>'' AND zip_code NOT GLOB '[0-9][0-9][0-9][0-9][0-9]';
+
+SELECT DISTINCT city
+FROM station
+
+SELECT *
+FROM station
+ORDER BY city
+
+SELECT *
+FROM trips
+WHERE zip_code=94107
+
+SELECT *
+FROM trips
+WHERE zip_code<>'' AND zip_code GLOB '[0-9][0-9][0-9][0-9][0-9]' AND subscription_type='Subscriber';
+
+SELECT DISTINCT zip_code, start_station_name 
+FROM trips
+WHERE subscription_type='Subscriber';
+
+SELECT COUNT(DISTINCT zip_code) 
+FROM trips
+WHERE subscription_type='Subscriber';
+
+
+
+
+
+94107
+94063
+94301
+94041
+95113
+
+
 --------------------------------------------------------------
+Im nächsten Schritt gilt es herauszufinden, welche PLZ nicht oft vorkommen. 
+Welche PLZ betrifft das? 
+
+SELECT zip_code, COUNT(1) zip_code_counts
+FROM trips
+WHERE subscription_type='Subscriber'
+GROUP BY zip_code 
+ORDER BY 2 ASC
+
+An welchen Wochentagen nutzt die jeweilige Kundengruppe 
+typischerweise die Fahrräder?
+
+SELECT subscription_type sub_type, strftime('%w', start_date ) weekday, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY subscription_type, strftime('%w', start_date )
+ORDER BY 1,2 ASC
+
+An welchen Wochentagen und zu welchen Uhrzeiten nutzt die jeweilige 
+Kundengruppe typischerweise die Fahrräder?
+
+SELECT subscription_type sub_type, CAST(strftime('%w', start_date) AS INTEGER) weekday, CAST(strftime('%H', start_date ) AS INTEGER) hour, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY subscription_type, strftime('%w', start_date), strftime('%H', start_date)
+ORDER BY 1,2,3 ASC
+
+
+
 --------------------------------------------------------------
 --------------------------------------------------------------
 --------------------------------------------------------------
