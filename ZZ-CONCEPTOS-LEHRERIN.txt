@@ -1,0 +1,18 @@
+01.12.2026
+BITKOM
+data literacy (was bedeutet as?)
+Big Data Landsturck Big Data Landscape
+Matt Turck
+
+02.12.2026
+Datenbereinigung --> NOise/Rauschen zu entfernen
+Datenvisualisierung --> Decluttering
+cognitive bias (kognitive Verzerrungen)
+basemap
+geopandas
+plotly express
+
+
+
+
+

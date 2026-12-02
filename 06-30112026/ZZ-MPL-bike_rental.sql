@@ -238,6 +238,53 @@ ORDER BY 1,2,3 ASC
 
 
 --------------------------------------------------------------
+SELECT *
+FROM station
+ORDER BY city
+
+SELECT *
+FROM trips
+WHERE zip_code=94107 AND subscription_type='Subscriber'
+
+SELECT *
+FROM trips
+WHERE zip_code<>'' AND zip_code GLOB '[0-9][0-9][0-9][0-9][0-9]' AND subscription_type='Subscriber';
+
+SELECT DISTINCT zip_code, start_station_name 
+FROM trips
+WHERE subscription_type='Subscriber';
+
+SELECT COUNT(DISTINCT zip_code) 
+FROM trips
+WHERE subscription_type='Subscriber';
+
+94107
+94063
+94301
+94041
+95113
+
+SELECT DISTINCT t.zip_code, t.start_station_name, s.name, s.city
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id 
+WHERE t.subscription_type='Subscriber'
+ORDER BY 1 ASC
+
+SELECT DISTINCT t.zip_code, s.city
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id 
+WHERE t.subscription_type='Subscriber'
+ORDER BY 2 ASC
+
+SELECT DISTINCT city
+FROM station
+
+
+
+
+
+
+
 --------------------------------------------------------------
 --------------------------------------------------------------
 --------------------------------------------------------------

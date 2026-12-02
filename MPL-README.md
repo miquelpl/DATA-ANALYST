@@ -11,3 +11,7 @@ pip install openpyxl
 pip install --upgrade pysqlite3
 import pysqlite3 as sqlite3
 pip install sqlalchemy
+
+pip install plotly
+pip install --upgrade nbformat
+pip install ipython
