@@ -15,3 +15,4 @@ pip install sqlalchemy
 pip install plotly
 pip install --upgrade nbformat
 pip install ipython
+pip install statsmodels
