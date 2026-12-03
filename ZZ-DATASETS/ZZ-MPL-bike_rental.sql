@@ -286,6 +286,74 @@ FROM station
 
 
 --------------------------------------------------------------
+SELECT strftime('%d.%m.%Y', start_date), COUNT(1) nr_of_sub
+
+SELECT DATE(start_date), COUNT(1) nr_of_sub
+FROM trips
+GROUP BY DATE(start_date)
+ORDER BY 1,2 ASC
+
+SELECT subscription_type sub_type, strftime('%d.%m.%Y', start_date), start_station_id, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY subscription_type, strftime('%d.%m.%Y', start_date), start_station_id
+ORDER BY 1,2,3 ASC
+
+SELECT start_station_id, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY start_station_id
+ORDER BY 2 DESC
+
+SELECT end_station_id, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY end_station_id
+ORDER BY 2 DESC
+
+SELECT station_id,
+       SUM(CASE WHEN tipo = 'start' THEN 1 ELSE 0 END) AS nr_of_sub_start,
+       SUM(CASE WHEN tipo = 'end'   THEN 1 ELSE 0 END) AS nr_of_sub_end
+FROM (
+    SELECT start_station_id AS station_id, 'start' AS tipo FROM trips
+    UNION ALL
+    SELECT end_station_id, 'end' FROM trips
+)
+GROUP BY station_id
+ORDER BY nr_of_sub_start DESC;
+
+SELECT DISTINCT t.start_station_name, s.name, s.city
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id 
+ORDER BY 1 ASC
+
+SELECT DISTINCT t.zip_code, s.city
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id 
+ORDER BY 2 ASC
+
+SELECT DISTINCT city
+FROM station
+
+SELECT s.city, COUNT(1)
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id
+GROUP BY s.city
+
+SELECT city, COUNT(1)
+FROM station
+GROUP BY city
+
+SELECT station_id,
+       SUM(CASE WHEN tipo = 'start' THEN 1 ELSE 0 END) AS nr_of_sub_start,
+       SUM(CASE WHEN tipo = 'end'   THEN 1 ELSE 0 END) AS nr_of_sub_end
+FROM (
+    SELECT start_station_id AS station_id, 'start' AS tipo FROM trips
+    UNION ALL
+    SELECT end_station_id, 'end' FROM trips
+)
+GROUP BY station_id
+ORDER BY nr_of_sub_start DESC;
+
+
+
 --------------------------------------------------------------
 --------------------------------------------------------------
 --------------------------------------------------------------
