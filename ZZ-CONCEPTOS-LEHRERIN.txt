@@ -16,3 +16,36 @@ plotly express
 
 
 
+04.12.2026
+Data Storytelling ausgehend der Stationen:
+Frage 1: Wie ist das Geschäftsmodell gewachsen?
+Frage 2: Wo liegen die Stationen?
+Frage 3: Auslastungsrate der Stationen
+Einteilung: Was sind Tag- und Nachtstationen?
+
+Altersgruppe = 
+SWITCH(
+TRUE(),
+customer[age] < 35, "25<34",
+customer[age] < 45, "35<44",
+customer[age] < 55, "45<54",
+"55+"
+)
+
+Anzahl_Kunden = COUNT(customer[customer_id])
+
+Umsatz_pro_Kunde = DIVIDE([Gesamtumsatz],[Anzahl_Kunden])
+
+Gesamtumsatz = SUM(order_items[line_revenue])
+
+Umsatz_Vorjahr = CALCULATE([Gesamtumsatz], DATEADD(orders[order_date].[Date],-1,YEAR))
+
+Wachstum_Prozent = DIVIDE([Gesamtumsatz]-[Umsatz_Vorjahr],[Umsatz_Vorjahr])
+
+Wachstum_Richtung = IF([Wachstum_Prozent]>0,"▲ "&FORMAT([Wachstum_Prozent],"0.0%"),"▼ "&FORMAT([Wachstum_Prozent],"0.0%"))
+
+
+
+
+
+
