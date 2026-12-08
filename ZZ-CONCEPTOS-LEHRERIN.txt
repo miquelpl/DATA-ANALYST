@@ -44,7 +44,11 @@ Wachstum_Prozent = DIVIDE([Gesamtumsatz]-[Umsatz_Vorjahr],[Umsatz_Vorjahr])
 
 Wachstum_Richtung = IF([Wachstum_Prozent]>0,"▲ "&FORMAT([Wachstum_Prozent],"0.0%"),"▼ "&FORMAT([Wachstum_Prozent],"0.0%"))
 
-
+08.12.2026
+freies pdf online verfügbar auf English: von Peter & Andrew Bruce & Peter Gedeck --> Praktische Statistik für Data Scientists
+Zieldefinition gemäß SMART
+Reminder: Skalenniveau
+Dimensionsreduktion: zB Korrelation
 
 
 

@@ -1,0 +1,65 @@
+wochentag = FORMAT(trips[start_date], "ddd")
+kw = WEEKNUM(trips[start_date], 21)
+wochentag_num = WEEKDAY(trips[start_date], 2)
+
+Datumstabelle = 
+VAR MinFecha = MIN(trips[start_date])
+VAR MaxFecha = MAX(trips[start_date])
+RETURN
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(YEAR(MinFecha), 1, 1),
+        DATE(YEAR(MaxFecha), 12, 31)
+    ),
+    "Jahr", YEAR([Date]),
+    "Monat Nr", MONTH([Date]),
+    "Monat", FORMAT([Date], "MMMM"),
+    "Jahr-Monat", FORMAT([Date], "yyyy-MM"),
+    "Quartal", "Q" & FORMAT([Date], "Q"),
+    "Wochentag Nr", WEEKDAY([Date], 2),
+    "Wochentag", FORMAT([Date], "dddd"),
+    "Ist Wochenende", WEEKDAY([Date], 2) > 5,
+    "KW", WEEKNUM([Date], 21)
+)
+
+_Measures = { BLANK() }
+
+Anzahl_Fahrten = COUNT(trips[id])
+Anzahl_Fahrräder = DISTINCTCOUNT(trips[bike_id])
+Anzahl_Kunden = DISTINCTCOUNT(trips[subscription_type])
+
+//EVALUATE
+//ROW("row count", COUNTROWS(trips))
+
+EVALUATE
+//ROW("clients count", DISTINCTCOUNTNOBLANK(trips[zip_code]))
+//ROW("clients count", DISTINCTCOUNT(trips[zip_code]))
+//ROW("bikes count", DISTINCTCOUNTNOBLANK(trips[bike_id]))
+//INT(trips[start_date])
+SUMX(
+    SUMMARIZE(
+        trips,
+        "Dia", INT(trips[start_date])
+    ),
+    CALCULATE(COUNTROWS(trips))
+)
+
+EVALUATE
+ROW(
+    "Durchschnittliche Fahrten pro Tag",
+    DIVIDE(
+        [Anzahl_Fahrten],
+        DISTINCTCOUNT(trips[start_day])
+    )
+)
+
+Durchschnittliche Fahrten pro Tag =
+DIVIDE(
+    [Anzahl_Fahrten],
+    DISTINCTCOUNT(trips[start_day])
+)
+
+
+
+
+

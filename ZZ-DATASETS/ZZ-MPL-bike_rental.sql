@@ -355,6 +355,37 @@ ORDER BY nr_of_sub_start DESC;
 
 
 --------------------------------------------------------------
+SELECT subscription_type sub_type, strftime('%W', start_date ) kw, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY subscription_type, strftime('%W', start_date )
+ORDER BY 1,2 ASC
+
+SELECT strftime('%dd.%MM.%yyyy', start_date) day, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY strftime('%dd.%MM.%yyyy', start_date)
+ORDER BY 2 DESC
+
+SELECT DATE(start_date) day, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY DATE(start_date)
+ORDER BY 2 DESC
+
+SELECT
+    strftime('%Y', start_date) AS year,
+    strftime('%W', start_date) AS week, --%U
+    COUNT(*) AS nr_of_sub
+FROM trips
+GROUP BY year, week
+ORDER BY year, week;
+
+SELECT
+    strftime('%Y', start_date) AS year,
+    strftime('%W', start_date) AS week,
+    COUNT(DISTINCT bike_id)
+FROM trips
+GROUP BY year, week
+ORDER BY year, week;
+
 --------------------------------------------------------------
 --------------------------------------------------------------
 --------------------------------------------------------------
