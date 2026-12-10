@@ -386,11 +386,183 @@ FROM trips
 GROUP BY year, week
 ORDER BY year, week;
 
+SELECT start_station_id , end_station_id, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY start_station_id , end_station_id
+ORDER BY 1, 2 ASC
+
+
+----ST.FRANCISCO and others----------------------------------------------------------
+SELECT start_station_id , end_station_id, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY start_station_id , end_station_id
+ORDER BY 1, 2 ASC
+
+SELECT s.city start_city, e.city end_city,  COUNT(1)
+FROM trips t
+LEFT JOIN station s ON s.id=t.start_station_id
+LEFT JOIN station e ON e.id=t.end_station_id
+GROUP BY start_city, end_city
+ORDER BY 3 DESC
+
+
+---09.12.2026-----------------------------------------------------------
+
+SELECT subscription_type, COUNT(1) trips_count, SUM(duration) duration_sum, SUM(duration)/COUNT(1) duration_avg, 
+SQRT(AVG(duration * duration) - AVG(duration) * AVG(duration)) AS stddev 
+FROM trips
+WHERE id<>568474
+GROUP BY subscription_type 
+ORDER BY 1, 2 ASC
+
+SELECT subscription_type, COUNT(1) trips_count, SUM(duration) duration_sum, SUM(duration)/COUNT(1) duration_avg, 
+SQRT(AVG(duration * duration) - AVG(duration) * AVG(duration)) AS stddev 
+FROM trips
+--WHERE id<>568474
+GROUP BY subscription_type 
+ORDER BY 1, 2 ASC
+SELECT subscription_type, COUNT(1) trips_count, SUM(duration) duration_sum, SUM(duration)/COUNT(1) duration_avg, 
+SQRT(AVG(duration * duration) - AVG(duration) * AVG(duration)) AS stddev 
+FROM trips
+--WHERE id<>568474
+GROUP BY subscription_type 
+ORDER BY 1, 2 ASC
+
+select *, MAX(duration)
+FROM trips
+
+SELECT subscription_type sub_type, (strftime('%w', start_date)+6)%7+1 weekday, COUNT(1) nr_of_sub
+FROM trips
+GROUP BY subscription_type, (strftime('%w', start_date)+6)%7+1
+ORDER BY 1,2 ASC
+
 --------------------------------------------------------------
+SELECT DISTINCT name
+FROM station
+WHERE city="San Francisco"
+ORDER BY 1 ASC
+
+SELECT DISTINCT zip_code 
+FROM weather
+
+SELECT zip_code, COUNT(1) 
+FROM weather
+GROUP BY zip_code
+
+SELECT * 
+FROM weather
+WHERE zip_code=94107
+
+94107 --> San Francisco
+
+95113 --> San Jose
+
+SELECT id, start_station_id, start_date, subscription_type, bike_id, zip_code, start_station_name, DATE(start_date) day  
+FROM trips
+WHERE start_station_id IN(
+SELECT id
+FROM station
+where city="San Francisco")
+
+SELECT DATE(
+ substr(date, -4) || '-' ||
+ substr('0' || substr(date, 1, instr(date,'/')-1), -2) || '-' ||
+ substr('0' || substr(date, instr(date,'/')+1, instr(substr(date, instr(date,'/')+1),'/')-1), -2)) day, * 
+FROM weather
+WHERE zip_code=94107
+
+
+WITH sf_trips AS (
+    SELECT id, start_station_id, start_date, subscription_type,
+           bike_id, zip_code, start_station_name,
+           DATE(start_date) AS day
+    FROM trips
+    WHERE start_station_id IN (
+        SELECT id FROM station WHERE city = 'San Francisco'
+    )
+),
+sf_weather AS (
+    SELECT DATE(
+             substr(date, -4) || '-' ||
+             substr('0' || substr(date, 1, instr(date,'/')-1), -2) || '-' ||
+             substr('0' || substr(date, instr(date,'/')+1,
+                    instr(substr(date, instr(date,'/')+1),'/')-1), -2)
+           ) AS day,
+           *
+    FROM weather
+    WHERE zip_code = 94107
+)
+SELECT t.*, w.*
+FROM sf_trips t
+JOIN sf_weather w ON t.day = w.day;
+
 --------------------------------------------------------------
+SELECT DATE(start_date) day, COUNT(1) count_trips, SUM(duration) sum_duration
+FROM trips
+WHERE start_station_id IN(
+SELECT id
+FROM station
+WHERE city="San Francisco")
+GROUP BY DATE(start_date)
+
+SELECT DATE(start_date) day, SUM(duration)   
+FROM trips
+WHERE start_station_id IN(
+SELECT id
+FROM station
+WHERE city="San Francisco")
+GROUP BY DATE(start_date)
+
+SELECT DATE(
+ substr(date, -4) || '-' ||
+ substr('0' || substr(date, 1, instr(date,'/')-1), -2) || '-' ||
+ substr('0' || substr(date, instr(date,'/')+1, instr(substr(date, instr(date,'/')+1),'/')-1), -2)) day, * 
+FROM weather
+WHERE zip_code=94107
+
+
+
 --------------------------------------------------------------
---------------------------------------------------------------
---------------------------------------------------------------
+SELECT DATE(start_date) day, COUNT(1) count_trips, SUM(duration) sum_duration
+FROM trips
+WHERE start_station_id IN(
+SELECT id
+FROM station
+WHERE city="San Francisco")
+GROUP BY DATE(start_date)
+
+SELECT DATE(
+ substr(date, -4) || '-' ||
+ substr('0' || substr(date, 1, instr(date,'/')-1), -2) || '-' ||
+ substr('0' || substr(date, instr(date,'/')+1, instr(substr(date, instr(date,'/')+1),'/')-1), -2)) day, * 
+FROM weather
+WHERE zip_code=94107
+
+
+WITH sf_trips AS (
+    SELECT DATE(start_date) day, COUNT(1) count_trips, SUM(duration) sum_duration
+    FROM trips
+    WHERE start_station_id IN (
+        SELECT id FROM station WHERE city = 'San Francisco'
+    )
+	GROUP BY DATE(start_date)
+),
+sf_weather AS (
+    SELECT DATE(
+             substr(date, -4) || '-' ||
+             substr('0' || substr(date, 1, instr(date,'/')-1), -2) || '-' ||
+             substr('0' || substr(date, instr(date,'/')+1,
+                    instr(substr(date, instr(date,'/')+1),'/')-1), -2)
+           ) AS day,
+           *
+    FROM weather
+    WHERE zip_code = 94107
+)
+SELECT t.*, w.*, CAST(w.precipitation_inches AS REAL) AS precipitation_num 
+FROM sf_trips t
+JOIN sf_weather w ON t.day = w.day;
+
+
 --------------------------------------------------------------
 --------------------------------------------------------------
 --------------------------------------------------------------

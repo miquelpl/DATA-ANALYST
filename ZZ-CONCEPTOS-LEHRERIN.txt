@@ -49,7 +49,14 @@ freies pdf online verfügbar auf English: von Peter & Andrew Bruce & Peter Gedec
 Zieldefinition gemäß SMART
 Reminder: Skalenniveau
 Dimensionsreduktion: zB Korrelation
+iris aus seabron --> sns.load_dataset("iris")
 
+09.12.2026
+Bestimmtheitsmaß (también llamado R2 o coeficiente de determinación) 
+df.pivot() ist in einer Stelle hilfreich.
 
+Customer	103212	390602742	3784	15859.924895639384
+Subscriber	566746	334407829	590		 3451.5328753757663
 
-
+Customer	103213	407873142	3951	56036.21837700034
+Subscriber	566746	334407829	590		 3451.5328753757663
